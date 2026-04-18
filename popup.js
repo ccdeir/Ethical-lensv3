@@ -7,11 +7,17 @@ const METRIC_LABELS = {
 };
 
 function scoreColor(pct) {
+  if (pct >= 90) return "critical";
   if (pct >= 65) return "red";
   if (pct >= 40) return "amber";
   return "green";
 }
-function colorHex(c) { return c==="red"?"#D85A30":c==="amber"?"#BA7517":"#3B6D11"; }
+function colorHex(c) {
+  if (c === "critical") return "#8B0000";
+  if (c === "red")      return "#D85A30";
+  if (c === "amber")    return "#BA7517";
+  return "#3B6D11";
+}
 function arcOffset(pct) { return 427.26 - (pct / 100) * 427.26; }
 
 function tagClass(tag) {

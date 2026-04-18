@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"/>
+  <meta charset="UTF-8" />
   <title>Ethical Lens</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="popup.css"/>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="popup.css" />
 </head>
+
 <body>
 
   <div id="mainScreen">
@@ -32,7 +36,8 @@
       <div id="apiKeyState" style="display:none; text-align:center; padding:16px 0 8px; width:100%;">
         <div style="font-size:32px; margin-bottom:10px;">&#128273;</div>
         <div class="state-title">API Key Required</div>
-        <div class="state-sub">Please enter your Anthropic API key in the extension options to enable live analysis.</div>
+        <div class="state-sub">Please enter your Anthropic API key in the extension options to enable live analysis.
+        </div>
         <button class="el-btn" id="openOptionsBtn" style="margin-top: 14px;">Open Options</button>
       </div>
 
@@ -47,23 +52,24 @@
       <div id="insufficientState" style="display:none; text-align:center; padding:16px 0 8px; width:100%;">
         <div style="font-size:32px; margin-bottom:10px;">📊</div>
         <div class="state-title" id="insufficientTitle">No Data Available</div>
-        <div class="state-sub" id="insufficientSub">We couldn't find any news articles about this company. Without real sources, we can't provide an ethical score.</div>
+        <div class="state-sub" id="insufficientSub">We couldn't find any news articles about this company. Without real
+          sources, we can't provide an ethical score.</div>
       </div>
 
       <!-- Product not detected -->
       <div id="productNotFoundState" style="display:none; text-align:center; padding:16px 0 8px; width:100%;">
         <div style="font-size:32px; margin-bottom:10px;">🔍</div>
         <div class="state-title">No Product Detected</div>
-        <div class="state-sub">Please navigate to a specific product page (e.g., a jacket or pair of shoes) to find ethical alternatives.</div>
+        <div class="state-sub">Please navigate to a specific product page (e.g., a jacket or pair of shoes) to find
+          ethical alternatives.</div>
       </div>
 
       <!-- Score -->
       <div id="scoreSection" style="display:none; flex-direction:column; align-items:center; gap:14px; width:100%;">
         <svg width="170" height="170" viewBox="0 0 170 170">
-          <circle cx="85" cy="85" r="68" fill="none" stroke="#f0ede8" stroke-width="12"/>
-          <circle id="scoreArc" cx="85" cy="85" r="68" fill="none" stroke="#D85A30"
-            stroke-width="12" stroke-dasharray="427.26" stroke-dashoffset="427.26"
-            stroke-linecap="round" transform="rotate(-90 85 85)"/>
+          <circle cx="85" cy="85" r="68" fill="none" stroke="#f0ede8" stroke-width="12" />
+          <circle id="scoreArc" cx="85" cy="85" r="68" fill="none" stroke="#D85A30" stroke-width="12"
+            stroke-dasharray="427.26" stroke-dashoffset="427.26" stroke-linecap="round" transform="rotate(-90 85 85)" />
           <text id="scoreNum" x="85" y="76" text-anchor="middle" class="score-num">-</text>
           <text x="85" y="94" text-anchor="middle" class="score-pct">unethical</text>
           <text id="scoreVerdict" x="85" y="112" text-anchor="middle" class="score-verdict"> </text>
@@ -96,7 +102,9 @@
           <div id="alternativesList"></div>
         </div>
 
-        <button class="el-btn" id="readLessBtn" style="margin-top: 14px; background: var(--bg-secondary); color: var(--text-primary);">Read less &#8593;</button>
+        <button class="el-btn" id="readLessBtn"
+          style="margin-top: 14px; background: var(--bg-secondary); color: var(--text-primary);">Read less
+          &#8593;</button>
       </div>
 
     </div>
@@ -110,4 +118,5 @@
 
   <script src="popup.js"></script>
 </body>
+
 </html>

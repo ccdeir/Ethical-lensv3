@@ -8,6 +8,7 @@
   --red: #D85A30;
   --amber: #BA7517;
   --green: #3B6D11;
+  --critical: #8B0000;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { 
@@ -75,8 +76,8 @@ body {
 .el-metric-bar { height: 100%; border-radius: 4px; }
 .el-metric-score { font-size: 12px; font-weight: 600; font-family: 'DM Mono', monospace; min-width: 28px; text-align: right; }
 .el-metric-nodata { font-size: 10px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; font-style: italic; margin-left: auto; }
-.bar-red { background: var(--red); } .bar-amber { background: var(--amber); } .bar-green { background: var(--green); }
-.score-red { color: var(--red); } .score-amber { color: var(--amber); } .score-green { color: var(--green); }
+.bar-red { background: var(--red); } .bar-amber { background: var(--amber); } .bar-green { background: var(--green); } .bar-critical { background: var(--critical); }
+.score-red { color: var(--red); } .score-amber { color: var(--amber); } .score-green { color: var(--green); } .score-critical { color: var(--critical); }
 .el-article { padding: 9px 10px; border: 0.5px solid var(--border); border-radius: 8px; margin-bottom: 7px; cursor: pointer; transition: background 0.12s; text-decoration: none; display: block; }
 .el-article:hover { background: var(--bg-secondary); }
 .el-article-source { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--text-tertiary); margin-bottom: 3px; text-transform: uppercase; }

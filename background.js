@@ -41,11 +41,11 @@ async function searchArticles(domain, serperKey) {
 
   const company = domain.split(".")[0].replace(/-/g, " ");
   const queries = [
-    { type: 'labor',       q: `"${company}" child labor workers conditions death unsafe` },
-    { type: 'labor',       q: `"${company}" worker cooperative fair conditions union rights` },
+    { type: 'labor', q: `"${company}" child labor workers conditions death unsafe` },
+    { type: 'labor', q: `"${company}" worker cooperative fair conditions union rights` },
     { type: 'environment', q: `"${company}" environmental pollution scandal climate harm` },
     { type: 'environment', q: `"${company}" environmental sustainability green initiative` },
-    { type: 'corruption',  q: `"${company}" corruption fraud tax evasion bribery management` }
+    { type: 'corruption', q: `"${company}" corruption fraud tax evasion bribery management` }
   ];
 
   const seen = new Set();
@@ -73,7 +73,7 @@ async function searchArticles(domain, serperKey) {
           });
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   }));
 
   return articles.slice(0, 25);
@@ -95,7 +95,7 @@ async function fetchArticleText(article, serperKey) {
         const text = data.text || data.markdown || "";
         if (text.length > 200) return cleanText(text, 1500);
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   // Strategy B: direct fetch + HTML strip
@@ -109,7 +109,7 @@ async function fetchArticleText(article, serperKey) {
       const text = stripHTML(html);
       if (text.length > 200) return cleanText(text, 1500);
     }
-  } catch (_) {}
+  } catch (_) { }
 
   // Strategy C: snippet fallback
   return article.snippet || "";
@@ -134,7 +134,7 @@ function cleanText(text, max) {
 // ── STEP 3: Build RAG context from retrieved articles ─────────────────────────
 async function buildRagContext(domain, articles, serperKey) {
   const company = domain.split(".")[0].replace(/-/g, " ").toLowerCase();
-  
+
   // Group candidates by category to ensure we get a diverse set
   const byCategory = { labor: [], environment: [], corruption: [] };
   articles.forEach(a => {
@@ -156,12 +156,12 @@ async function buildRagContext(domain, articles, serperKey) {
         return null;
       })
     );
-    
+
     // Add up to 4 valid articles per category
     const valid = results.filter(r => r && r.body && r.body.length > 100);
     retrieved.push(...valid.slice(0, 4));
   }
-  
+
   // Final limit of 12 articles, ensuring diversity
   return retrieved.slice(0, 12);
 }
@@ -210,10 +210,11 @@ INSTRUCTIONS:
 2. Score "${company}" on each of the 3 metrics below (0 = perfectly ethical, 100 = severely unethical).
    Base scores ONLY on what the articles report — never on your training knowledge.
 
-METRIC DEFINITIONS & SCORING RULES:
+METRIC DEFINITIONS & SCORING RULES (Non-Exhaustive Framework):
+The criteria below are NOT exhaustive. Use them as a framework to base your own grading of other problematic or positive behaviours. If you encounter information not explicitly listed, interpret its impact based on the gravity assigned to similar actions in this prompt.
 
 A) laborConditions (0–100)
-   Start at 50 and adjust:
+   Start at 50 and adjust based on findings (using the examples below as a benchmark for gravity):
    PUSH SCORE UP (worse):
      - Confirmed child labour: +25 to +35 depending on scale
      - Worker deaths or serious injuries caused by negligence: +20 to +30
@@ -226,7 +227,7 @@ A) laborConditions (0–100)
    Clamp final value to [0, 100].
 
 B) environment (0–100)
-   Start at 50 and adjust based on net harm vs. benefit:
+   Start at 50 and adjust based on net harm vs. benefit (using the examples below as a benchmark for gravity):
    PUSH SCORE UP (worse):
      - Major pollution incidents, illegal dumping: +15 to +25
      - Significant carbon emissions with no mitigation: +10 to +25
@@ -238,7 +239,7 @@ B) environment (0–100)
    Clamp final value to [0, 100].
 
 C) corruption (0–100)
-   Start at 50 and adjust:
+   Start at 50 and adjust (using the examples below as a benchmark for gravity):
    PUSH SCORE UP (worse):
      - Criminal convictions or regulatory fines for fraud/bribery: +20 to +30
      - Documented tax evasion or aggressive offshore tax avoidance: +15 to +25

@@ -35,9 +35,9 @@ function getPageInfo() {
     }
   }
   if (!brand) {
-    brand = hostname.split(".")[0].replace(/-/g," ").replace(/\b\w/g, c => c.toUpperCase());
+    brand = hostname.split(".")[0].replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
   }
-  brand = brand.replace(/^Visit the\s+/i,"").replace(/\s+Store$/i,"").trim();
+  brand = brand.replace(/^Visit the\s+/i, "").replace(/\s+Store$/i, "").trim();
 
   if (isProductPage()) {
     const productSelectors = [
@@ -98,6 +98,7 @@ function createFloatingWindow() {
       --red: #D85A30;
       --amber: #BA7517;
       --green: #3B6D11;
+      --critical: #8B0000;
     }
 
     #floating-wrapper {
@@ -208,8 +209,8 @@ function createFloatingWindow() {
     .el-metric-bar { height: 100%; border-radius: 4px; }
     .el-metric-score { font-size: 12px; font-weight: 600; font-family: 'DM Mono', monospace; min-width: 28px; text-align: right; }
     .el-metric-nodata { font-size: 10px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; font-style: italic; margin-left: auto; }
-    .bar-red { background: var(--red); } .bar-amber { background: var(--amber); } .bar-green { background: var(--green); }
-    .score-red { color: var(--red); } .score-amber { color: var(--amber); } .score-green { color: var(--green); }
+    .bar-red { background: var(--red); } .bar-amber { background: var(--amber); } .bar-green { background: var(--green); } .bar-critical { background: var(--critical); }
+    .score-red { color: var(--red); } .score-amber { color: var(--amber); } .score-green { color: var(--green); } .score-critical { color: var(--critical); }
     
     .el-article { padding: 9px 10px; border: 0.5px solid var(--border); border-radius: 8px; margin-bottom: 7px; cursor: pointer; transition: background 0.12s; text-decoration: none; display: block; }
     .el-article:hover { background: var(--bg-secondary); }
@@ -291,7 +292,7 @@ function createFloatingWindow() {
           <div class="el-tabs">
             <button class="el-tab active" data-tab="breakdown-tab">Breakdown</button>
             <button class="el-tab" data-tab="articles-tab">Sources</button>
-            <button class="el-tab" data-tab="alternatives-tab">Alternatives ✨</button>
+            <button class="el-tab" data-tab="alternatives-tab">Alternatives</button>
           </div>
           <div class="el-tab-panel active" id="breakdown-tab"><div id="metricsList"></div></div>
           <div class="el-tab-panel" id="articles-tab"><div id="articlesList"></div></div>
@@ -324,7 +325,7 @@ function createFloatingWindow() {
   };
 
   find("closeBtn").onclick = () => windowInstance.close();
-  
+
   find("summaryToggleBtn").onclick = () => {
     const sum = find("scoreSummary");
     const isCollapsed = sum.classList.toggle("el-summary-collapsed");
@@ -370,16 +371,16 @@ function createFloatingWindow() {
 
     find("companySub").textContent = info.productName;
 
-    chrome.runtime.sendMessage({ 
-      type: "EVALUATE_COMPANY", 
-      domain: info.domain, 
-      productName: info.productName 
+    chrome.runtime.sendMessage({
+      type: "EVALUATE_COMPANY",
+      domain: info.domain,
+      productName: info.productName
     }, (response) => {
       find("loadingState").style.display = "none";
       if (!response?.success) return;
-      
+
       const data = response.data;
-      
+
       if (data.insufficient || data.overall === null) {
         find("insufficientState").style.display = "block";
         if (data.summary) find("insufficientSub").textContent = data.summary;
@@ -388,7 +389,7 @@ function createFloatingWindow() {
 
       find("scoreSection").style.display = "flex";
       find("footerSource").textContent = `RAG · ${data.ragArticlesUsed} articles`;
-      
+
       renderScore(data);
       renderMetrics(data.metrics);
       renderArticles(data.sources);
@@ -398,7 +399,7 @@ function createFloatingWindow() {
 
   function renderScore(company) {
     const pct = company.overall || 0;
-    const color = pct >= 65 ? "#D85A30" : pct >= 40 ? "#BA7517" : "#3B6D11";
+    const color = pct >= 90 ? "#8B0000" : pct >= 65 ? "#D85A30" : pct >= 40 ? "#BA7517" : "#3B6D11";
     find("scoreNum").textContent = pct + "%";
     find("scoreNum").style.fill = color;
     find("scoreVerdict").textContent = company.verdict || "";
@@ -418,8 +419,8 @@ function createFloatingWindow() {
     container.innerHTML = "";
     const labels = {
       laborConditions: { label: "Labor Conditions", icon: "👷" },
-      environment:     { label: "Environment",      icon: "🌱" },
-      corruption:      { label: "Corruption",       icon: "⚖️" }
+      environment: { label: "Environment", icon: "🌱" },
+      corruption: { label: "Corruption", icon: "⚖️" }
     };
     for (const [key, info] of Object.entries(labels)) {
       const val = metrics?.[key];
@@ -428,7 +429,7 @@ function createFloatingWindow() {
       if (val === null || val === undefined) {
         div.innerHTML = `<span class="el-metric-icon">${info.icon}</span><span class="el-metric-name">${info.label}</span><span class="el-metric-nodata">No data found</span>`;
       } else {
-        const color = val >= 65 ? "red" : val >= 40 ? "amber" : "green";
+        const color = val >= 90 ? "critical" : val >= 65 ? "red" : val >= 40 ? "amber" : "green";
         div.innerHTML = `
           <span class="el-metric-icon">${info.icon}</span>
           <span class="el-metric-name">${info.label}</span>
