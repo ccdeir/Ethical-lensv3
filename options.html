@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ethical Lens Options</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f9f9f9; padding: 20px; color: #333; }
+    .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    h1 { font-size: 20px; margin-top: 0; }
+    p { font-size: 14px; color: #666; line-height: 1.5; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    .hint { font-size: 12px; color: #999; margin-bottom: 12px; margin-top: -4px; }
+    input[type="password"], input[type="text"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; margin-bottom: 4px; font-family: monospace; font-size: 13px; }
+    .field-group { margin-bottom: 18px; }
+    hr { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+    button { background: #1a1a1a; color: white; border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: 500; }
+    button:hover { background: #333; }
+    #status { margin-left: 10px; font-size: 14px; color: green; }
+    .error { color: red; }
+    .badge { display: inline-block; background: #EAF3DE; color: #3B6D11; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-left: 6px; }
+    .badge-optional { background: #FAEEDA; color: #854F0B; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Ethical Lens Settings</h1>
+    <p>Ethical Lens uses a RAG pipeline — it searches real news articles, reads their content, and passes that to Claude AI to generate scores grounded in actual sources.</p>
+
+    <hr>
+
+    <div class="field-group">
+      <label for="apiKey">Anthropic API Key <span class="badge">Required</span></label>
+      <input type="password" id="apiKey" placeholder="sk-ant-api03-...">
+      <p class="hint">Get your key at <strong>console.anthropic.com</strong> → API Keys</p>
+    </div>
+
+    <div class="field-group">
+      <label for="serperKey">Serper API Key <span class="badge badge-optional">Recommended</span></label>
+      <input type="text" id="serperKey" placeholder="your-serper-key-here">
+      <p class="hint">Powers real article search + scraping. Free at <strong>serper.dev</strong> (2,500 searches/month). Without this, the extension falls back to Claude's training knowledge only.</p>
+    </div>
+
+    <button id="saveBtn">Save Settings</button>
+    <span id="status"></span>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
